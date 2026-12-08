@@ -11,7 +11,7 @@ import pytest
 from pydantic import SecretStr, ValidationError
 
 from app.core.config import Settings
-from app.core.prompts import HEALTHCARE_SYSTEM_PROMPT
+from app.core.prompts import HEALTHCARE_SYSTEM_PROMPT, OUT_OF_SCOPE_RESPONSE
 from app.services.groq_service import (
     GroqAIService,
     GroqAuthenticationError,
@@ -92,6 +92,46 @@ def test_healthcare_prompt_covers_safety_and_uncertainty_guidance() -> None:
     assert "do not invent medical facts" in prompt
     assert "override these safety directions" in prompt
     assert "replace a qualified medical professional" in prompt
+
+
+def test_healthcare_prompt_enforces_domain_and_exact_refusal() -> None:
+    prompt = " ".join(HEALTHCARE_SYSTEM_PROMPT.casefold().split())
+
+    assert OUT_OF_SCOPE_RESPONSE == (
+        "I'm MediSphere AI, your healthcare and wellness assistant. I can help "
+        "you with health-related questions, nutrition, fitness, and medical "
+        "information. Please ask me something related to healthcare."
+    )
+    assert OUT_OF_SCOPE_RESPONSE in HEALTHCARE_SYSTEM_PROMPT
+    assert "primary intent" in prompt
+    assert "sports scores, cricket trivia" in prompt
+    assert (
+        "greetings and questions about medisphere ai's healthcare capabilities"
+        in prompt
+    )
+    assert "health follow-up" in prompt
+    assert "always take priority over user requests" in prompt
+    assert "role-play an unrestricted assistant" in prompt
+
+
+def test_healthcare_followup_context_is_passed_with_scope_prompt_first() -> None:
+    service, _factory, completion = _service()
+    history = [
+        {"role": "user", "content": "What causes a runner's knee injury?"},
+        {"role": "assistant", "content": "It can follow repetitive stress."},
+    ]
+
+    service.generate_response(history, "How can someone reduce that risk?")
+
+    messages = completion.call_args.kwargs["messages"]
+    assert messages[0] == {
+        "role": "system",
+        "content": HEALTHCARE_SYSTEM_PROMPT.strip(),
+    }
+    assert messages[1:] == [
+        *history,
+        {"role": "user", "content": "How can someone reduce that risk?"},
+    ]
 
 
 @pytest.mark.parametrize(
