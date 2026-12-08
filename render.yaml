@@ -2,6 +2,7 @@ services:
   - type: web
     name: medisphere-ai
     runtime: python
+    plan: free
     rootDir: .
     buildCommand: pip install -r backend/requirements.txt
     startCommand: python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT --no-proxy-headers --workers 1
@@ -14,7 +15,7 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
-        sync: false
+        generateValue: true
       - key: JWT_ALGORITHM
         value: HS256
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
