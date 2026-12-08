@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: medisphere-ai
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT --no-proxy-headers --workers 1
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_NAME
+        value: MediSphere AI API
+      - key: APP_ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_TIMEOUT_SECONDS
+        value: "30"
+      - key: GROQ_MAX_TOKENS
+        value: "4096"
+      - key: CHAT_HISTORY_LIMIT
+        value: "20"
+      - key: LOGIN_RATE_LIMIT_MAX
+        value: "10"
+      - key: LOGIN_RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: REGISTRATION_RATE_LIMIT_MAX
+        value: "5"
+      - key: REGISTRATION_RATE_LIMIT_WINDOW_SECONDS
+        value: "3600"
+      - key: AI_MESSAGE_RATE_LIMIT_MAX
+        value: "10"
+      - key: AI_MESSAGE_RATE_LIMIT_WINDOW_SECONDS
+        value: "60"

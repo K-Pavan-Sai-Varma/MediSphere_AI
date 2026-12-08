@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f9fc">
+  <meta name="description" content="Sign in or create a MediSphere AI account.">
+  <title>Sign in or create an account — MediSphere AI</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/local-fonts.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth-main">
+    <div class="auth-topbar">
+      <a class="brand auth-brand" href="index.html" aria-label="MediSphere AI home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4.5 33 9v9.4c0 8.1-5.2 14.5-13 17.1-7.8-2.6-13-9-13-17.1V9l13-4.5Z"/><path class="brand-plus" d="M18 11h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/></svg></span>
+        <span class="brand-name">MediSphere<span>AI</span></span>
+      </a>
+      <a class="back-home" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+    </div>
+
+    <section class="auth-card" aria-label="MediSphere AI account access">
+      <section class="auth-form-panel login-panel" id="login-panel" aria-labelledby="login-title">
+        <div class="auth-form-wrap">
+          <div class="form-kicker"><span class="eyebrow-dot"></span> Your health companion</div>
+          <h1 id="login-title" tabindex="-1">Welcome Back</h1>
+          <p class="form-intro">Sign in to continue to MediSphere AI.</p>
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="login-email">Email or username</label>
+              <input id="login-email" name="username" type="text" autocomplete="username" placeholder="you@example.com or username" required aria-describedby="login-email-error">
+              <span class="field-error" id="login-email-error"></span>
+            </div>
+            <div class="field">
+              <div class="field-label-row"><label for="login-password">Password</label><button class="text-button forgot-link" id="forgot-password" type="button">Forgot password?</button></div>
+              <div class="password-control">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required aria-describedby="login-password-error">
+                <button class="visibility-toggle" type="button" data-toggle-password="login-password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
+              </div>
+              <span class="field-error" id="login-password-error"></span>
+            </div>
+            <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+            <button class="button button-primary auth-submit" type="submit">Sign In <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-switch">New to MediSphere AI? <button class="text-button mode-switch" type="button" data-switch-mode="register">Create an account</button></p>
+          <p class="auth-disclaimer">For informational purposes only. Not a substitute for professional medical advice.</p>
+        </div>
+      </section>
+
+      <section class="auth-form-panel register-panel" id="register-panel" aria-labelledby="register-title" aria-hidden="true" inert>
+        <div class="auth-form-wrap">
+          <div class="form-kicker"><span class="eyebrow-dot"></span> A clearer place to begin</div>
+          <h1 id="register-title" tabindex="-1">Create Your Account</h1>
+          <p class="form-intro">Join MediSphere AI and get started.</p>
+          <form id="register-form" novalidate>
+            <div class="field">
+              <label for="register-name">Full name <span class="optional-label">Optional</span></label>
+              <input id="register-name" name="name" type="text" maxlength="120" autocomplete="name" placeholder="Your full name" aria-describedby="register-name-error">
+              <span class="field-error" id="register-name-error"></span>
+            </div>
+            <div class="field">
+              <label for="register-username">Username</label>
+              <input id="register-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="50" placeholder="Choose a username" required aria-describedby="register-username-error">
+              <span class="field-error" id="register-username-error"></span>
+            </div>
+            <div class="field">
+              <label for="register-email">Email address</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="register-email-error">
+              <span class="field-error" id="register-email-error"></span>
+            </div>
+            <div class="field">
+              <label for="register-password">Password</label>
+              <div class="password-control">
+                <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required aria-describedby="register-password-error">
+                <button class="visibility-toggle" type="button" data-toggle-password="register-password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
+              </div>
+              <span class="field-error" id="register-password-error"></span>
+            </div>
+            <div class="field">
+              <label for="register-confirm-password">Confirm password</label>
+              <div class="password-control">
+                <input id="register-confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Enter your password again" required aria-describedby="register-confirm-password-error">
+                <button class="visibility-toggle" type="button" data-toggle-password="register-confirm-password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
+              </div>
+              <span class="field-error" id="register-confirm-password-error"></span>
+            </div>
+            <p class="form-message" id="register-message" role="status" aria-live="polite"></p>
+            <button class="button button-primary auth-submit" type="submit">Create Account <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-switch">Already have an account? <button class="text-button mode-switch" type="button" data-switch-mode="login">Sign in</button></p>
+          <p class="auth-disclaimer">For informational purposes only. Not a substitute for professional medical advice.</p>
+        </div>
+      </section>
+
+      <aside class="welcome-panel" id="welcome-panel">
+        <div class="welcome-decoration welcome-decoration-one"></div>
+        <div class="welcome-decoration welcome-decoration-two"></div>
+        <div class="welcome-content welcome-login-copy">
+          <span class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 10v11c0 9-6 16-15 20-9-4-15-11-15-20V10l15-5Z"/><path d="M22 15h4v7h7v4h-7v7h-4v-7h-7v-4h7z"/></svg></span>
+          <span class="welcome-eyebrow">MediSphere AI</span>
+          <h2>Your wellbeing,<br>in clearer focus.</h2>
+          <p>Explore health and wellness information with an assistant designed to meet your questions with care and context.</p>
+          <span class="welcome-prompt">New here? Create your account to get started.</span>
+          <button class="button button-glass" type="button" data-switch-mode="register">Sign Up <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="welcome-content welcome-register-copy">
+          <span class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 10v11c0 9-6 16-15 20-9-4-15-11-15-20V10l15-5Z"/><path d="M22 15h4v7h7v4h-7v7h-4v-7h-7v-4h7z"/></svg></span>
+          <span class="welcome-eyebrow">Welcome to MediSphere AI</span>
+          <h2>A thoughtful place<br>to start exploring.</h2>
+          <p>Create an account to get started with a clearer way to explore health and wellness questions.</p>
+          <span class="welcome-prompt">Already joined us?</span>
+          <button class="button button-glass" type="button" data-switch-mode="login">Sign In <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </section>
+    <p class="prototype-note">Sign-in and account creation connect to the MediSphere AI API.</p>
+  </main>
+</body>
+</html>

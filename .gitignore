@@ -1,0 +1,62 @@
+# Local environment files (keep examples tracked)
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Python bytecode, virtual environments, and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+site/
+
+# Virtual environments
+.venv/
+venv/
+
+# Node and frontend build output
+node_modules/
+frontend/node_modules/
+dist/
+build/
+.render/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs, temporary files, database exports, and local databases
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.dump
+*.pgdump
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+*.p12
+*.pfx
+logs/
+tmp/
+temp/
+
+# Common local tooling artifacts
+.mypy_cache/
+.ruff_cache/

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f9fb">
+  <meta name="description" content="Explore health and wellness questions in the MediSphere AI chat workspace.">
+  <title>Chat workspace — MediSphere AI</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/local-fonts.css">
+  <script defer src="vendor/marked-18.4.0.umd.js" integrity="sha384-q0Ed2cIgG59L08dbSZaVh5GSCi24H034ZHkNOQP6BLSNbmwkJR1wgtdzhmCWOcQy"></script>
+  <script defer src="vendor/dompurify-3.5.1.min.js" integrity="sha384-0wW2WsM7JTc/TTsxe+kNSzU+dvZH64ADzDeTAofsegjyZ0zHFqR13c2PNlRYidAV"></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/chat.js" defer></script>
+</head>
+<body class="chat-page">
+  <div class="chat-app">
+    <aside class="chat-sidebar" id="chat-sidebar" aria-label="Chat sidebar">
+      <div class="sidebar-top">
+        <a class="brand chat-brand" href="index.html" aria-label="MediSphere AI home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4.5 33 9v9.4c0 8.1-5.2 14.5-13 17.1-7.8-2.6-13-9-13-17.1V9l13-4.5Z"/><path class="brand-plus" d="M18 11h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/></svg></span>
+          <span class="brand-name">MediSphere<span>AI</span></span>
+        </a>
+        <button class="new-chat-button" id="new-chat" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New chat</span>
+        </button>
+        <div class="history-heading"><h2>Chat history</h2><span>YOUR ACCOUNT</span></div>
+        <ul class="conversation-list" id="conversation-list" aria-label="Recent conversations"></ul>
+        <p class="history-empty" id="history-empty">Your recent chats will appear here.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="session-note"><span class="session-indicator"></span><span>Account history<br><small>Conversations sync to your account</small></span></div>
+        <a class="sidebar-signin" href="auth.html?mode=login"><span class="signin-icon" aria-hidden="true">↗</span> Sign in</a>
+      </div>
+    </aside>
+
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="chat-header-title">
+          <button class="mobile-menu-button" id="mobile-menu" type="button" aria-label="Open chat history" aria-expanded="false" aria-controls="chat-sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="conversation-heading">
+            <span class="conversation-kicker">MEDISPHERE AI</span>
+            <h1 id="conversation-title">New conversation</h1>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button class="clear-chat-button" id="delete-chat" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/></svg>
+            <span>Delete</span>
+          </button>
+          <button class="profile-placeholder" id="profile-open" type="button" aria-label="Open profile settings" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.5 3-5.2 6.5-5.2s5.7 1.7 6.5 5.2"/></svg></button>
+        </div>
+      </header>
+
+      <section class="chat-workspace" aria-label="Conversation">
+        <div class="conversation-scroll" id="conversation-scroll">
+          <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+            <div class="welcome-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M24 5 39 10v11c0 9-6 16-15 20-9-4-15-11-15-20V10l15-5Z"/><path d="M22 15h4v7h7v4h-7v7h-4v-7h-7v-4h7z"/></svg>
+            </div>
+            <span class="welcome-overline"><span class="status-dot"></span> A thoughtful place to start</span>
+            <h2 id="welcome-title">Hello! I'm MediSphere AI.</h2>
+            <p class="welcome-description">I can help you understand health information and explore general wellness questions.</p>
+            <p class="welcome-question">What would you like to learn about?</p>
+          </section>
+          <div class="message-list" id="message-list" role="log" aria-live="polite" aria-relevant="additions text"></div>
+        </div>
+
+        <p class="chat-error" id="chat-error" role="alert" hidden></p>
+        <form class="message-composer" id="message-form">
+          <label class="visually-hidden" for="message-input">Type a health or wellness question</label>
+          <div class="composer-box">
+            <textarea id="message-input" name="message" rows="1" maxlength="4000" placeholder="Ask a health or wellness question…" aria-describedby="composer-note"></textarea>
+            <button class="send-button" id="send-message" type="submit" aria-label="Send message" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Z"/><path d="M7 12h14"/></svg>
+            </button>
+          </div>
+          <div class="composer-meta">
+            <span id="composer-note">General information only. Avoid sensitive details; messages are stored and processed by Groq.</span>
+            <span class="character-count" id="character-count">0 / 4000</span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title" aria-describedby="profile-dialog-description">
+    <div class="profile-dialog-header">
+      <div>
+        <p class="profile-dialog-eyebrow">YOUR ACCOUNT</p>
+        <h2 id="profile-dialog-title">Profile Settings</h2>
+        <p id="profile-dialog-description">Manage your personal information.</p>
+      </div>
+      <button class="profile-close" id="profile-close" type="button" aria-label="Close profile settings">×</button>
+    </div>
+
+    <form class="profile-form" id="profile-form" novalidate>
+      <div class="profile-photo-row">
+        <span class="profile-photo-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.5 3-5.2 6.5-5.2s5.7 1.7 6.5 5.2"/></svg></span>
+        <span><strong>Profile photo</strong><small>Photo uploads aren't available in this preview.</small></span>
+      </div>
+
+      <div class="profile-fields">
+        <div class="profile-field">
+          <label for="profile-name">Full name <span aria-hidden="true">*</span></label>
+          <input id="profile-name" name="fullName" type="text" autocomplete="name" placeholder="Your full name" required>
+        </div>
+        <div class="profile-field">
+          <label for="profile-email">Email address <span aria-hidden="true">*</span></label>
+          <input id="profile-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="profile-field">
+          <label for="profile-dob">Date of birth</label>
+          <input id="profile-dob" name="dateOfBirth" type="date" autocomplete="bday">
+        </div>
+        <div class="profile-field">
+          <label for="profile-phone">Phone number</label>
+          <input id="profile-phone" name="phoneNumber" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+(). -]{7,20}" placeholder="e.g. +1 555 123 4567" aria-describedby="profile-phone-hint">
+          <small id="profile-phone-hint">Enter 7–20 digits, spaces, or phone symbols.</small>
+        </div>
+        <div class="profile-field profile-field-full">
+          <label for="profile-gender">Gender <span class="optional-label">Optional</span></label>
+          <select id="profile-gender" name="gender">
+            <option value="">Prefer not to say</option>
+            <option value="woman">Woman</option>
+            <option value="man">Man</option>
+            <option value="nonbinary">Non-binary</option>
+            <option value="self-describe">Self-describe</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="profile-form-error" id="profile-form-error" role="alert" hidden></p>
+      <div class="profile-form-actions">
+        <button class="profile-cancel profile-logout" id="profile-logout" type="button" hidden>Log out</button>
+        <button class="profile-cancel" id="profile-cancel" type="button">Cancel</button>
+        <button class="profile-save" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+  <p class="profile-save-status" id="profile-save-status" role="status" aria-live="polite" hidden></p>
+
+  <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title" aria-describedby="privacy-description">
+    <form method="dialog" class="privacy-dialog-content">
+      <p class="privacy-eyebrow">BEFORE YOUR FIRST MESSAGE</p>
+      <h2 id="privacy-title">A note about health information</h2>
+      <div id="privacy-description" class="privacy-copy">
+        <p>MediSphere AI provides general health information, not a diagnosis or professional medical advice. AI-generated answers can be inaccurate and do not replace a qualified healthcare professional.</p>
+        <p>Messages are stored in this application's database and processed by Groq, a third-party AI provider, to generate answers. Avoid entering sensitive personal or medical information.</p>
+        <p>For a possible medical emergency, contact local emergency services or seek immediate professional care.</p>
+      </div>
+      <label class="privacy-acknowledgment" for="privacy-acknowledge">
+        <input id="privacy-acknowledge" type="checkbox">
+        <span>I understand and want to continue.</span>
+      </label>
+      <div class="privacy-actions">
+        <button class="privacy-cancel" type="button" id="privacy-cancel">Go back</button>
+        <button class="privacy-continue" type="submit" value="continue" id="privacy-continue" disabled>Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="conversation-rename-dialog" id="conversation-rename-dialog" aria-labelledby="conversation-rename-title" aria-describedby="conversation-rename-help">
+    <form class="conversation-rename-form" id="conversation-rename-form" novalidate>
+      <p class="privacy-eyebrow">CHAT HISTORY</p>
+      <h2 id="conversation-rename-title">Rename conversation</h2>
+      <p id="conversation-rename-help">Choose a title of up to 200 characters.</p>
+      <label for="conversation-rename-input">Conversation title</label>
+      <input id="conversation-rename-input" name="title" type="text" maxlength="200" autocomplete="off" required>
+      <p class="conversation-rename-error" id="conversation-rename-error" role="alert" hidden></p>
+      <div class="privacy-actions">
+        <button class="privacy-cancel" id="conversation-rename-cancel" type="button">Cancel</button>
+        <button class="privacy-continue" id="conversation-rename-submit" type="submit">Save title</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="js/profile-modal.js" defer></script>
+</body>
+</html>
