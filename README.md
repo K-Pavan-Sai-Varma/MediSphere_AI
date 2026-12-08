@@ -4,6 +4,13 @@ MediSphere AI is a portfolio demonstration of a healthcare information and gener
 
 This is a learning project, not a clinical service. It does not diagnose or prescribe treatment, has not been clinically validated, and must not be used for emergencies or real patient records.
 
+## Live Demo
+
+**Website:** [MediSphere AI](https://medisphere-ai-x8gg.onrender.com)
+
+> Note: The application is hosted on Render's Free tier.
+> The initial request may take 50 seconds or more due to a cold start.
+
 ## Features
 
 - Responsive landing, authentication, and chatbot pages.
